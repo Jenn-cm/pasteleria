@@ -1,40 +1,51 @@
 package com.dulcearte.dulceartewebapp.entity;
 
-@lombok.Getter
-@lombok.Setter@jakarta.persistence.Entity
-@jakarta.persistence.Table(name = "pedido", schema = "public")
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDate;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "pedido", schema = "public")
 public class Pedido {
-@jakarta.validation.constraints.NotNull
-@jakarta.persistence.Column(name = "\"id_Pedido\"", nullable = false)
-private java.lang.Short idPedido;
+    @NotNull
+    @Id
+    @Column(name = "id_Pedido", nullable = false)
+    private Short idPedido;
 
-@jakarta.validation.constraints.NotNull
-@jakarta.persistence.Column(name = "\"id_Producto\"", nullable = false)
-private java.lang.Short idProducto;
+    @NotNull
+    @Column(name = "id_Producto", nullable = false)
+    private Short idProducto;
 
-@jakarta.validation.constraints.NotNull
-@jakarta.persistence.Column(name = "\"id_Cliente\"", nullable = false)
-private java.lang.Short idCliente;
+    @NotNull
+    @Column(name = "id_Cliente", nullable = false)
+    private Short idCliente;
 
-@jakarta.validation.constraints.NotNull
-@jakarta.persistence.Column(name = "\"fecha_Pedido\"", nullable = false)
-private java.time.LocalDate fechaPedido;
+    @NotNull
+    @Column(name = "fecha_Pedido", nullable = false)
+    private LocalDate fechaPedido;
 
-@jakarta.validation.constraints.NotNull
-@jakarta.persistence.Column(name = "\"fecha_Entrega\"", nullable = false)
-private java.time.LocalDate fechaEntrega;
+    @NotNull
+    @Column(name = "fecha_Entrega", nullable = false)
+    private LocalDate fechaEntrega;
 
-@jakarta.validation.constraints.NotNull
-@jakarta.persistence.Column(name = "cantidad", nullable = false)
-private java.lang.Short cantidad;
+    @NotNull
+    @Column(name = "cantidad", nullable = false)
+    private Short cantidad;
 
-@jakarta.persistence.Column(name = "estado", columnDefinition = "varchar [](20) not null")
-private java.lang.Object estado;
+    @Column(name = "estado", columnDefinition = "varchar [](20) not null")
+    private Object estado;
 
-@jakarta.validation.constraints.NotNull
-@jakarta.persistence.Column(name = "notas", nullable = false, length = Integer.MAX_VALUE)
-private java.lang.String notas;
-
+    @NotNull
+    @Column(name = "notas", nullable = false, length = Integer.MAX_VALUE)
+    private String notas;
 
 
 }
